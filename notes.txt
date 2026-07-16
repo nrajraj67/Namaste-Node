@@ -1,0 +1,74 @@
+what is modules in nodeJS and why they protects variable and functon leaking unless we want to export it  ?
+In nodeJs how to export the component and import it ? 
+Types of Modules : 1. CommonJS Modules: This is the default module system in Node.js. It uses `require()` to import modules and `module.exports` to export them. Each file in Node.js is treated as a separate module, which helps in encapsulating variables and functions, preventing them from leaking into the global scope and it synchronous and it runs in non strict mode  . and 2. ES6 Modules: This is a newer module system that uses `import` and `export` statements. It allows for more flexible and cleaner syntax for importing and exporting components. ES6 modules also help in preventing variable and function leakage by keeping the scope of variables and functions within the module unless explicitly exported and it has asynchronusand it run in strict mode.
+note : - All the code of the module is wrapped inside a function (IIFE)
+WHat is IIFE (Immediately Invoked Function Expression)?: - (function(){})()
+why we use IIFe in modules ? 
+how are variables and functions protected in Node.js modules? 
+how do you get access to module.exports? 
+when user require file in nodejs what happens behind the scene in pictorial way ?
+1. Resolving the module
+    --- ./localpath
+    --- node_modules
+    ---json
+2. Loading the module
+   ---- file content is loaded 
+3. Wrapping the module code in a function (IIFE)
+   ---- The module code is wrapped in a function to create a private scope for the module, preventing variable and function leakage into the global scope.
+4. Evaluation of the module
+   ---- The wrapped function is executed, and the module's exports are made available to the requiring code. (Module.exports is returned)
+   5. Caching the module
+   ---- Once a module is loaded, it is cached. Subsequent calls to `require()` for the same module will return the cached version, improving performance and ensuring that the module's state is preserved across different parts of the application.
+   Note : - 1.file is loaded only once and cached for future use.  
+            2. If the module is required again, the cached version is returned instead of reloading the file.
+            3. function does not directly go into V8 engine, it is wrapped in a function and then executed. 
+  
+what is libuv and what is its role in Node.js?
+how asynchronous I/O works in Node.js?
+tell me on onething suppose a code it has three async code written in same file then call stack send one data and another one lines goes on i want to ask that in libuv how to run synchronous way or async way if it has three task alll of them tak diffrerent diffrent times
+CJM Vs ESM:
+how code is executed in v8  engine behind the scene?
+Interpreted Vs Compiled ?
+JS has which compiler? what is AST ? what is JIT compiler and how it works in nodejs?
+what is Ignition interpreter and TurboFan compiler and how turbofan optimize and deoptimize the code in nodejs?
+how turbofan deoptimize the code ? 
+what is mark & sweep algorithm  garbage collection in nodejs and how it works ? 
+How event loop works in nodejs in pictorial way of the cycle ?
+what is process.nextTick() and how it works in nodejs?
+what is setImmediate() and how it works in nodejs?
+what is setTimeout() and how it works in nodejs?
+what is promise callback and how it works in nodejs?
+what is microtask queue and how it works in nodejs?
+what is macrotask queue and how it works in nodejs?
+Is NodeJs single threaded or multi threaded? 
+what is tick ?
+what is threadpool in nodejs and how it works? and what is the default size of threadpool in nodejs and how to change it? and which task are executed in threadpool and which are not executed in threadpool? what is UV_THREADPOOL_SIZE and how to change it in nodejs? 
+what is process.env.UV_THREADPOOL_SIZE and how to change it in nodejs?ffff
+what is epoll & Kqueue and how it works in nodejs?
+what is scalable I/O  event notification mechanism and how it works in nodejs?
+what is socket descriptor and file descripto and  how it works in nodejs in pictorial?
+what is event Emitter in nodejs and how it works?
+what is stream and buffer in nodejs and how it works?
+what is pipes in nodejs and how it works?
+Notes :  Timer Queue use Min-Heap data structure 
+How can Node.js handle 5000 concurrent users?", you can answer:
+note : - epoll used red-black tree data structure to monitor all client sockets and it is scalable I/O event notification mechanism.
+"Node.js doesn't create one thread per user. Instead, the Linux kernel monitors all client sockets using epoll. When data is available on a socket, epoll notifies libuv. libuv queues the corresponding callback, and the event loop executes the JavaScript callbacks one by one on the main thread. This event-driven model allows Node.js to efficiently handle thousands of concurrent network connections "When an asynchronous operation completes, libuv receives the completion event (for example, from epoll for network I/O or from the thread pool for file system operations). It then places the corresponding callback into the appropriate event loop phase queue, such as the Timers queue, Poll queue, or Check queue. The event loop later executes those callbacks when it reaches the corresponding phase
+Remember this simple rule:
+
+setTimeout() → Timer → Timers queue
+HTTP/Network → Socket → Kernel → epoll → Poll phase
+fs.readFile() → Thread pool → Poll phase (when the operation completes)
+how to create server through http module in nodejs and how it works in pictorial way?
+what are database and DBMS and it's types?
+what is NoSQL and SQL( Structured Query Language) database and their types?and where it used example ?
+what is mongoDB  and how it store the data and how it good for nodejs ?
+difference between NOSQL and RDMS?
+what is data normalization and denormalization in database?
+what is doucment , collection and field in mongoDB? 
+what is aggregation in mongoDB and how it works?
+what is indexing in mongoDB and how it works?
+what is replication in mongoDB and how it works?
+what is sharding in mongoDB and how it works?
+what is MQL (MongoDB Query Language) and how it works?
+

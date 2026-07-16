@@ -1,0 +1,11 @@
+require("./xyz.js");
+const { AddSum, a, b } = require("./temp.js");
+console.log(globalThis === global);
+AddSum(a, b);
+const { Sum, Multiply, Division, Substract } = require("./component/index.js");
+const x = 10;
+const y = 5;
+Sum(x, y);
+Multiply(x, y);
+Division(x, y);
+Substract(x, y);
